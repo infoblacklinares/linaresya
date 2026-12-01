@@ -227,7 +227,7 @@ No atribuir ventas ni nuevos clientes a LinaresYa sin confirmación verificable 
 | LNC-B04 | Validar ficha, material y ángulo narrativo | Jatis Mutis | Pendiente |
 | LNC-B05 | Validar ficha, productos y material | Huevos La Casa Blanca | Pendiente |
 | LNC-B06 | Crear ficha, preparar y publicar carrusel colaborativo; registrar métricas iniciales | DH NEXUS GPS | Publicado; medición inicial registrada |
-| LNC-B07 | Elegir siguiente negocio según material y diversidad narrativa | Grupo | Pendiente |
+| LNC-B07 | Seleccionar siguiente protagonista y preparar pieza con material auténtico | Jatis Mutis | Seleccionado; pendiente recibir/validar fotos actuales autorizadas |
 
 **Principio del grupo piloto:** no estamos haciendo publicidad repetida para seis comercios; estamos contando seis formas distintas en que personas y negocios forman parte de Linares.
 
