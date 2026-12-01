@@ -179,7 +179,7 @@ Willson decidió implementar «Linares nos conecta» comenzando con los seis neg
 3. Churraskeitor
 4. Jatis Mutis
 5. Huevos La Casa Blanca
-6. Tita — empresa de GPS para vehículos y software de ventas
+6. DH NEXUS GPS — empresa de Linares de GPS para vehículos, gestión de flotas, soluciones para maquinaria/motores de riego y software de ventas
 
 La lista identifica participantes del piloto; no implica que todas las piezas estén publicadas ni que todos los permisos/datos estén actualmente verificados.
 
@@ -189,7 +189,7 @@ La lista identifica participantes del piloto; no implica que todas las piezas es
 - **Churraskeitor:** carrusel de feed e historia con encuesta publicados, según confirmación actual de Willson. En futuras piezas, usar fotografías distintas y no simular fotos de productos.
 - **Jatis Mutis:** participante pendiente de nueva pieza dentro del piloto; revisar material auténtico, ficha y objetivo narrativo antes de publicar.
 - **Huevos La Casa Blanca:** participante pendiente de nueva pieza; confirmar productos, proceso, cobertura, ficha y material real.
-- **Tita:** nuevo participante incorporado en reemplazo de Barbería móvil con Alex. Su emprendimiento ofrece GPS para vehículos y software de ventas; es de Linares y declara cobertura en toda la Región del Maule. Pendiente confirmar nombre comercial exacto, productos/planes, funcionalidades, datos de contacto, ficha y material real autorizado antes de preparar la publicación.
+- **DH NEXUS GPS:** nuevo participante incorporado en reemplazo de Barbería móvil con Alex. Ficha pública creada: https://linaresya.cl/servicios-y-oficios/dh-nexus-gps-2. Publicación carrusel colaborativa con @dhnexus.cl publicada; la empresa agradeció la difusión. Se compartieron sitio web (https://www.dhnexus.cl), Instagram (@dhnexus.cl), TikTok (@dh_nexus) y WhatsApp (+56 9 8560 6063). Oferta comunicada a partir del material entregado: GPS/seguimiento para vehículos y flotas, soluciones para motores de riego/maquinaria agrícola y software de ventas/sistemas para empresas. No inferir ventas ni clientes generados.
 
 ### Nueva regla de producción para los seis
 No producir seis avisos equivalentes. Cada negocio debe aportar un ángulo distinto y verificable:
@@ -226,7 +226,61 @@ No atribuir ventas ni nuevos clientes a LinaresYa sin confirmación verificable 
 | LNC-B03 | Registrar publicación y medir carrusel de feed + Story | Churraskeitor | Publicados; métricas pendientes |
 | LNC-B04 | Validar ficha, material y ángulo narrativo | Jatis Mutis | Pendiente |
 | LNC-B05 | Validar ficha, productos y material | Huevos La Casa Blanca | Pendiente |
-| LNC-B06 | Validar nombre comercial, oferta, cobertura, ficha y material | Tita (GPS para vehículos y software de ventas) | Pendiente |
+| LNC-B06 | Crear ficha, preparar y publicar carrusel colaborativo; registrar métricas iniciales | DH NEXUS GPS | Publicado; medición inicial registrada |
 | LNC-B07 | Elegir siguiente negocio según material y diversidad narrativa | Grupo | Pendiente |
 
 **Principio del grupo piloto:** no estamos haciendo publicidad repetida para seis comercios; estamos contando seis formas distintas en que personas y negocios forman parte de Linares.
+
+
+## 13. Registro de resultados — DH NEXUS GPS
+
+**Fecha de captura:** 01-12-2026, aproximadamente 19:44–19:45 (capturas de Instagram Insights compartidas por Willson).  
+**Ventana observada:** publicación con actividad desde el 30-11 hasta el 01-12; corte inicial, no cierre de 72 horas ni de 7 días.  
+**Formato:** carrusel de Instagram en colaboración con @dhnexus.cl.
+
+### Métricas visibles en Insights
+| Indicador | Resultado |
+|---|---:|
+| Visualizaciones | 360 |
+| Espectadores | 217 |
+| Me gusta | 8 |
+| Comentarios | 2 |
+| Reposts | 5 |
+| Veces compartida | 3 |
+| Guardados | 1 |
+| Visitas al perfil | 2 |
+| Nuevos seguidores | 1 |
+| Visualizaciones de no seguidores | 75,8% |
+| Visualizaciones de seguidores | 24,2% |
+| Origen: Stories | 65,7% |
+| Origen: Feed | 28,9% |
+| Origen: Perfil | 3,1% |
+
+### Público mostrado
+- Edad 25–34: 42,5%.
+- Edad 35–44: 35,1%.
+- Edad 18–24: 13,6%.
+- Edad 45–54: 6,2%.
+- Edad 55–64: 1,4%.
+- Edad 13–17: 1,1%.
+- Edad 65+: 0%.
+- Hombres: 55,6%; mujeres: 44,4%.
+
+### Lectura inicial
+- La proporción de no seguidores (75,8%) es una señal favorable de descubrimiento fuera de la comunidad actual.
+- Se registraron 5 reposts y 3 compartidos; mantener este indicador en futuras comparaciones.
+- La conversión observable todavía es limitada: 2 visitas al perfil y 1 nuevo seguidor. No hay dato visible de clics a la ficha ni contactos, por lo que no se atribuyen conversiones comerciales.
+- La primera lámina concentra 7 interacciones de secuencia visibles; la segunda 0, la tercera 1 y la cuarta 0 en la captura. No se cuenta aquí la quinta lámina porque no aparece en esa pantalla de desglose.
+- Los orígenes visibles fueron Stories 65,7%, Feed 28,9% y Perfil 3,1%. No completar el porcentaje restante con una suposición.
+
+### Próximas mediciones
+- Volver a capturar Insights al cumplirse 72 horas desde la publicación.
+- Registrar el corte de 7 días y comparar con la misma ventana de otros negocios.
+- Revisar si DH NEXUS aceptó la colaboración y si compartió el carrusel desde sus Stories.
+- Comprobar visitas a la ficha pública y clics de contacto si LinaresYa dispone de analítica para esos eventos.
+
+**Ficha pública:** https://linaresya.cl/servicios-y-oficios/dh-nexus-gps-2  
+**Sitio web:** https://www.dhnexus.cl  
+**Instagram:** @dhnexus.cl  
+**TikTok:** @dh_nexus  
+**WhatsApp:** +56 9 8560 6063
