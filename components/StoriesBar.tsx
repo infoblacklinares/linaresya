@@ -53,7 +53,7 @@ export default function StoriesBar({ historias }: { historias: Historia[] }) {
     <>
       <div className="ly-home-stories">
         <div className="ly-stories-heading">
-          <div><span className="ly-section-kicker">LO QUE PASA EN LA CIUDAD</span><h2>Historias de hoy</h2></div>
+          <div><span className="ly-section-kicker">EN MOVIMIENTO</span><h2>Historias de Linares</h2></div>
           
         </div>
         <div className="ly-home-stories-track">
