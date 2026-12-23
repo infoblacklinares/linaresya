@@ -1,0 +1,76 @@
+/* LinaresYa home refresh — mobile-first, scoped exclusively to the homepage */
+.ly-home { background: #f7f9fa !important; color: #17232b; padding-bottom: 6.5rem; }
+.ly-home-header { background: #fff; padding: 1rem 1rem .8rem; border-bottom: 1px solid #edf0f2; }
+.ly-home-header-inner { max-width: 1180px; margin: 0 auto; }
+.ly-home-location { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid #e5e9ec; border-radius: 999px; padding: .3rem .6rem; color: #5e6971; font-size: 11px; font-weight: 600; }
+.ly-location-pin { color: #df6259; font-size: 10px; }
+.ly-home-brand-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.65rem; }
+.ly-home-brand { display:flex; flex-direction:column; line-height:1; text-decoration:none; }
+.ly-home-brand-name { color:#233f60; font-size:1.65rem; font-weight:850; letter-spacing:-.055em; }
+.ly-home-brand-name span { color:#df6259; }
+.ly-home-brand-tagline { margin-top:.22rem; color:#78828a; font-size:10px; letter-spacing:.01em; }
+.ly-home-register { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-height:40px; padding:.55rem .9rem; border-radius:999px; background:#e9685e; color:#fff; font-size:11px; font-weight:750; box-shadow:0 5px 14px rgba(233,104,94,.18); }
+.ly-home-search { margin-top:1rem; }
+.ly-home-search #main-search { font-size:14px !important; }
+.ly-home-search > div > div:first-child { min-height:46px; height:46px; border-radius:999px !important; border-color:#e3e8eb !important; box-shadow:0 3px 12px rgba(22,42,55,.07) !important; }
+.ly-home-search > div > div:first-child button { background:#2b6e80 !important; height:34px !important; min-height:34px !important; font-size:11px !important; }
+.ly-home-quick-links { display:flex; gap:.45rem; overflow-x:auto; scrollbar-width:none; padding:.7rem 0 .15rem; }
+.ly-home-quick-links::-webkit-scrollbar { display:none; }
+.ly-home-quick-links a { flex:0 0 auto; border:1px solid #e2e7ea; border-radius:999px; background:#fff; padding:.42rem .68rem; color:#46545e; font-size:10px; font-weight:650; white-space:nowrap; }
+.ly-home-stories { max-width:1180px; margin:0 auto; padding:1rem 0 .85rem; background:#fff; }
+.ly-home-stories > div:first-child { margin:0 1rem .65rem; }
+.ly-home-stories-track { display:flex; align-items:flex-start; gap:.9rem; overflow-x:auto; padding:0 1rem .15rem; scrollbar-width:none; }
+.ly-home-stories-track::-webkit-scrollbar { display:none; }
+.ly-home-story,.ly-home-story-add { display:flex; flex:0 0 66px; flex-direction:column; align-items:center; gap:.35rem; }
+.ly-home-story-ring { display:flex; padding:3px; border-radius:50%; background:conic-gradient(#e8a24e,#8b69c8,#5e9dd3,#e8a24e); }
+.ly-home-story-photo { display:flex; width:60px; height:60px; overflow:hidden; align-items:center; justify-content:center; border:2px solid #fff; border-radius:50%; background:#eef1f2; font-size:1.35rem; }
+.ly-home-story-add-ring { padding:3px; border:1px solid #d9dfe3; border-radius:50%; }
+.ly-home-story-add-circle { display:flex; width:60px; height:60px; align-items:center; justify-content:center; border-radius:50%; background:#f7f9fa; color:#82909a; font-size:2rem; font-weight:300; }
+.ly-categories-section { max-width:1180px; margin:0 auto; padding:1rem; background:#fff; }
+.ly-home-category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.ly-home-category-tile { display:flex; min-height:76px; align-items:center; gap:.65rem; padding:.8rem; border:1px solid transparent; border-radius:14px; color:#26343b; text-decoration:none; box-shadow:0 2px 8px rgba(25,45,55,.045); }
+.ly-home-category-gastronomia { background:linear-gradient(110deg,#fff0df,#fff9f0); border-color:#f4dfc8; }
+.ly-home-category-servicios { background:linear-gradient(110deg,#eaf3fc,#f5f9fd); border-color:#d8e7f5; }
+.ly-home-category-comercio { background:linear-gradient(110deg,#fff0ee,#fff8f7); border-color:#f3d8d5; }
+.ly-home-category-bienestar { background:linear-gradient(110deg,#eaf5ef,#f6fbf7); border-color:#d8eadf; }
+.ly-home-category-symbol { display:flex; width:38px; height:38px; flex:0 0 38px; align-items:center; justify-content:center; border-radius:11px; background:rgba(255,255,255,.7); font-size:20px; }
+.ly-home-category-label { flex:1; font-size:12px; font-weight:800; line-height:1.2; }
+.ly-home-category-arrow { flex:0 0 auto; color:#78858c; }
+.ly-home-all-categories { display:flex; justify-content:center; align-items:center; gap:.35rem; padding:.75rem 0 .2rem; color:#2b6e80; font-size:11px; font-weight:750; }
+.ly-home-register-banner { display:flex; flex-direction:column; gap:.8rem; margin-top:1rem; padding:1rem; border:1px solid #e1e9ed; border-radius:16px; background:linear-gradient(115deg,#edf5fb 0%,#fff 52%,#fff0ec 100%); box-shadow:0 4px 14px rgba(30,60,75,.06); }
+.ly-home-register-copy { min-width:0; }
+.ly-home-register-eyebrow { display:inline-flex; align-items:center; gap:.35rem; color:#55717c; font-size:10px; font-weight:750; }
+.ly-home-register-copy h2 { margin-top:.35rem; color:#172b3a; font-size:17px; font-weight:850; letter-spacing:-.035em; }
+.ly-home-register-copy p { margin-top:.2rem; color:#697780; font-size:11px; }
+.ly-home-register-cta { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:40px; padding:.6rem .9rem; border:1px solid #cbd8de; border-radius:999px; color:#243b48; font-size:11px; font-weight:750; background:rgba(255,255,255,.7); }
+.ly-home .ly-promo-top { max-width:1180px; margin:0 auto; padding:0 1rem .5rem; background:#fff; }
+.ly-home .ly-featured-section { max-width:1180px; margin:0 auto; padding:1.15rem 1rem .5rem; }
+.ly-home .ly-featured-grid { display:flex; gap:.7rem; overflow-x:auto; padding:.1rem 0 .65rem; scrollbar-width:none; }
+.ly-home .ly-featured-card { flex:0 0 148px; border:1px solid #e5e9ec; border-radius:14px; box-shadow:0 3px 10px rgba(20,40,55,.06); }
+.ly-home .ly-featured-photo { height:132px; }
+.ly-home .ly-featured-card h3 { font-size:12px !important; line-height:1.2; }
+.ly-home .ly-featured-card .p-3 { padding:.65rem; }
+.ly-home .ly-featured-card p { font-size:10px; }
+.ly-home nav.fixed { border:1px solid rgba(255,255,255,.15); border-radius:999px; bottom:max(.65rem,env(safe-area-inset-bottom)); left:50%; width:calc(100% - 2rem); max-width:430px; transform:translateX(-50%); background:rgba(30,48,62,.94) !important; box-shadow:0 8px 28px rgba(18,35,48,.24); color:#fff; }
+.ly-home nav.fixed a { color:rgba(255,255,255,.72); }
+.ly-home nav.fixed a.text-\\[\\#2B6E80\\] { color:#ff8a78 !important; }
+@media (min-width:700px) {
+  .ly-home-header { padding:1.35rem 2rem 1rem; }
+  .ly-home-brand-name { font-size:1.9rem; }
+  .ly-home-stories { padding-top:1.1rem; }
+  .ly-categories-section { padding:1.2rem 2rem; }
+  .ly-home-category-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .ly-home-register-banner { flex-direction:row; align-items:center; justify-content:space-between; padding:1.2rem 1.5rem; }
+  .ly-home-register-cta { flex:0 0 auto; }
+  .ly-home .ly-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; }
+  .ly-home .ly-featured-card { min-width:0; }
+  .ly-home .ly-featured-photo { height:180px; }
+}
+@media (min-width:1100px) { .ly-home .ly-featured-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:420px) {
+  .ly-home-register { padding:.5rem .7rem; font-size:10px; }
+  .ly-home-brand-name { font-size:1.5rem; }
+  .ly-home-category-tile { min-height:70px; padding:.65rem; }
+  .ly-home-category-label { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) { .ly-home * { scroll-behavior:auto !important; } }
