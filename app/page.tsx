@@ -465,16 +465,16 @@ export default async function Home() {
       <JsonLd id="ld-organization" data={organizationJsonLd()} />
       <JsonLd id="ld-website"      data={websiteJsonLd()} />
 
-      {/* Cabecera limpia y buscador, siguiendo la referencia visual aprobada */}
+      {/* Inicio: cabecera, historias y categorías en el primer recorrido móvil */}
       <Hero totalNegocios={totalNegocios} abiertosAhora={abiertosCount} verificados={verificadosCount ?? 0} />
+      <StoriesBar historias={historias} />
+      <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
 
-      {/* Publicidad de marcas locales: visible inmediatamente después del buscador */}
+      {/* Promociones locales debajo del acceso principal, sin desplazar buscador e historias */}
       <div className="ly-promo-top">
         <HomePromoCarousel />
         <p className="mt-1.5 text-center text-[9px] font-semibold uppercase tracking-[.12em] text-[#a29b91]">Marcas y promociones locales</p>
       </div>
-
-      <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
 
       {/* Carrusel principal: negocios reales con fotografía disponible */}
       <div className="mx-auto w-full max-w-2xl lg:max-w-full">
@@ -811,9 +811,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      {/* Historias premium — estilo Instagram */}
-      <StoriesBar historias={historias} />
 
       {/* Farmacia de turno — acceso rápido */}
       <div className="px-4 pt-4">
