@@ -194,19 +194,19 @@ export default function LinaresEsencial() {
     .filter((lugar) => grupoActivo === "Todos" || lugar.grupo === grupoActivo);
 
   return (
-    <section className="ly-essential py-8" aria-labelledby="ly-essential-title">
-      <div className="mb-5 flex flex-col gap-3 px-4 sm:flex-row sm:items-end sm:justify-between">
+    <section className="ly-essential py-6" aria-labelledby="ly-essential-title">
+      <div className="mb-4 flex flex-col gap-3 px-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-1 text-xs font-extrabold uppercase tracking-[.16em] text-[#C05A46]">Información local</p>
-          <h2 id="ly-essential-title" className="text-2xl font-extrabold tracking-tight text-[#183247] sm:text-3xl">Servicios útiles de Linares</h2>
-          <p className="mt-1 text-sm text-slate-500">Datos prácticos para resolver lo que necesitas en la ciudad.</p>
+          <h2 id="ly-essential-title" className="text-xl font-extrabold tracking-tight text-[#183247] sm:text-2xl">Servicios útiles de Linares</h2>
+          <p className="mt-1 text-xs text-slate-500">Datos prácticos para resolver lo que necesitas en la ciudad.</p>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar servicios">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar servicios">
           {(["Todos", "Urgencias", "Trámites", "Moverse", "Dinero"] as const).map((grupo) => {
             const activo = grupoActivo === grupo;
             return (
               <button key={grupo} type="button" onClick={() => setGrupoActivo(grupo)} aria-pressed={activo}
-                className={`rounded-full border px-3.5 py-2 text-xs font-bold transition ${activo ? "border-[#2B6E80] bg-[#2B6E80] text-white shadow-sm" : "border-slate-200 bg-white text-slate-600 hover:border-[#2B6E80] hover:text-[#2B6E80]"}`}>
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${activo ? "border-[#2B6E80] bg-[#2B6E80] text-white shadow-sm" : "border-slate-200 bg-white text-slate-600 hover:border-[#2B6E80] hover:text-[#2B6E80]"}`}>
                 {grupo}
               </button>
             );
@@ -216,8 +216,8 @@ export default function LinaresEsencial() {
 
       <MarqueeRow speed={0.45}>
         {lugares.map((lugar) => (
-          <article key={lugar.nombre} className="ly-essential-card group w-[clamp(250px,calc((100vw-7rem)/4),340px)] shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <div className="relative h-[150px] overflow-hidden bg-slate-100">
+          <article key={lugar.nombre} className="ly-essential-card group w-[clamp(215px,72vw,260px)] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+            <div className="relative h-[112px] overflow-hidden bg-slate-100 sm:h-[125px]">
               {lugar.imagen ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={lugar.imagen} alt={lugar.nombre} loading="lazy" decoding="async"
@@ -225,15 +225,15 @@ export default function LinaresEsencial() {
               ) : (
                 <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradiente(lugar.tipo)} text-5xl`}>{lugar.emoji}</div>
               )}
-              <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-[#183247] shadow-sm">{lugar.grupo}</span>
+              <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#183247] shadow-sm">{lugar.grupo}</span>
             </div>
-            <div className="p-4">
-              <h3 className="text-base font-extrabold leading-tight text-[#183247]">{lugar.nombre}</h3>
+            <div className="p-3">
+              <h3 className="text-sm font-extrabold leading-tight text-[#183247]">{lugar.nombre}</h3>
               <p className="mt-1 text-sm text-slate-500">{lugar.descripcion}</p>
-              <p className="mt-1.5 text-xs font-semibold text-slate-600">{lugar.info}</p>
-              <div className="mt-4 flex gap-2">
+              <p className="mt-1 text-[11px] font-semibold text-slate-600">{lugar.info}</p>
+              <div className="mt-3 flex gap-2">
                 <a href={lugar.maps} target="_blank" rel="noopener noreferrer"
-                  className="flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-[#2B6E80] px-2 py-2 text-[11px] font-bold text-white transition hover:bg-[#235c6b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B6E80]">
+                  className="flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-[#2B6E80] px-2 py-2 text-[11px] font-bold text-white transition hover:bg-[#235c6b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B6E80]">
                   📍 Cómo llegar
                 </a>
                 {lugar.telefono ? (
