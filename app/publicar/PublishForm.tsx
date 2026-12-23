@@ -42,10 +42,11 @@ export default function PublishForm({categorias,esAdmin=false,origen="formulario
    if(!categoria){setLocalError("Selecciona la categoría de tu negocio.");return;}
   }
   if(step===1){
-   if(whatsapp.trim()){const wa=normalizarWhatsApp(whatsapp);if(!wa.ok){setLocalError(wa.error);return;}}
+   if(!whatsapp.trim()){setLocalError("Ingresa un número de WhatsApp para que los clientes puedan contactarte.");return;}const wa=normalizarWhatsApp(whatsapp);if(!wa.ok){setLocalError(wa.error);return;}
    if(telefono.trim()&&!normalizarTelefono(telefono).ok){setLocalError(normalizarTelefono(telefono).error);return;}
    if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setLocalError("Revisa el correo electrónico.");return;}
   }
+  if(step===2&&!direccion.trim()&&!aDomicilio){setLocalError("Indica una dirección o activa la opción de atención a domicilio.");return;}
   if(step===2&&direccion.trim().length>180){setLocalError("La dirección es demasiado larga.");return;}
   if(step===3){const web=normalizarSitioWeb(sitio);if(!web.ok){setLocalError(web.error);return;}const ig=normalizarInstagram(instagram);if(!ig.ok){setLocalError(ig.error);return;}}
   setStep(s=>Math.min(3,s+1));
@@ -100,7 +101,7 @@ export default function PublishForm({categorias,esAdmin=false,origen="formulario
   </div>
 
   <div className="ly-reg-panel" style={{display:step===2?"block":"none"}}>
-   <label className="ly-reg-field"><span>Dirección de tu negocio <small>(Opcional)</small></span><input name="direccion" autoComplete="street-address" placeholder="Ej: Independencia 123, Linares" value={direccion} onChange={e=>setDireccion(e.target.value)}/><em>Si no tienes local abierto al público, puedes dejarlo vacío.</em></label>
+   <label className="ly-reg-field"><span>¿Dónde te ubican?</span><input name="direccion" autoComplete="street-address" placeholder="Ej: Independencia 123, Linares" value={direccion} onChange={e=>setDireccion(e.target.value)}/><em>Si no tienes local abierto al público, puedes dejarlo vacío.</em></label>
    <label className="ly-reg-toggle"><input type="checkbox" name="a_domicilio" checked={aDomicilio} onChange={e=>setADomicilio(e.target.checked)}/><span><strong>Trabajo a domicilio</strong><small>Atiendo en la dirección del cliente o por sectores.</small></span></label>
    {aDomicilio&&<label className="ly-reg-field"><span>¿Qué sectores cubres? <small>(Opcional)</small></span><input name="zona_cobertura" placeholder="Ej: Linares y alrededores" value={zona} onChange={e=>setZona(e.target.value)}/></label>}
   </div>
