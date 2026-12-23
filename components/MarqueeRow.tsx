@@ -1,158 +1,124 @@
 "use client";
 
-import { Children, useCallback, useEffect, useMemo, useRef } from "react";
+import { Children, useEffect, useMemo, useRef } from "react";
 
+/**
+ * Carrusel nativo: el usuario siempre tiene control horizontal en ambos sentidos.
+ * El autoplay solo avanza cuando el carrusel no está siendo usado.
+ */
 export default function MarqueeRow({
   children,
-  speed = 0.55,
+  speed = 0.45,
 }: {
   children: React.ReactNode;
   speed?: number;
 }) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const hoveredRef = useRef(false);
-  const interactingRef = useRef(false);
-  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragRef = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
-  const suppressClickRef = useRef(false);
+  const ref = useRef<HTMLDivElement>(null);
   const items = useMemo(() => Children.toArray(children), [children]);
-  const shouldLoop = items.length > 1;
-
-  const pauseForInteraction = useCallback((duration = 5000) => {
-    interactingRef.current = true;
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    resumeTimerRef.current = setTimeout(() => {
-      interactingRef.current = false;
-      resumeTimerRef.current = null;
-    }, duration);
-  }, []);
+  const looping = items.length > 1;
+  const hovered = useRef(false);
+  const touching = useRef(false);
+  const dragging = useRef(false);
+  const interactingUntil = useRef(0);
+  const dragStart = useRef({ x: 0, scroll: 0 });
+  const loopWidth = useRef(0);
 
   useEffect(() => {
-    const el = scrollerRef.current;
+    const el = ref.current;
     if (!el) return;
 
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) return;
+    const measure = () => {
+      const group = el.querySelector<HTMLElement>("[data-marquee-group='main']");
+      loopWidth.current = group ? group.getBoundingClientRect().width + 12 : 0;
+      if (looping && loopWidth.current > 0 && el.scrollLeft < loopWidth.current * 0.5) {
+        el.scrollLeft = loopWidth.current;
+      }
+    };
 
-    const firstGroup = el.querySelector<HTMLElement>("[data-marquee-group='true']");
-    const loopDistance = firstGroup ? firstGroup.getBoundingClientRect().width + 12 : 0;
-
-    // Empezamos en el grupo central. Así también existe contenido hacia atrás
-    // y el usuario puede retroceder desde el primer negocio visible.
-    if (shouldLoop && loopDistance > 0) el.scrollLeft = loopDistance;
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    const group = el.querySelector<HTMLElement>("[data-marquee-group='main']");
+    if (group) observer.observe(group);
 
     let raf = 0;
-    let lastTime = 0;
-    const step = (time: number) => {
-      if (!lastTime) lastTime = time;
-      const delta = Math.min(time - lastTime, 32);
-      lastTime = time;
+    let previous = 0;
+    const tick = (now: number) => {
+      if (!previous) previous = now;
+      const dt = Math.min(now - previous, 32);
+      previous = now;
 
-      if (!hoveredRef.current && !interactingRef.current && !dragRef.current.active && el.scrollWidth > el.clientWidth + 2) {
-        el.scrollLeft += speed * (delta / 16);
+      const userIsUsing = hovered.current || touching.current || dragging.current || now < interactingUntil.current;
+      if (!userIsUsing && el.scrollWidth > el.clientWidth + 2) {
+        el.scrollLeft += speed * (dt / 16);
 
-        if (shouldLoop && loopDistance > 0) {
-          if (el.scrollLeft >= loopDistance * 2) el.scrollLeft -= loopDistance;
-          if (el.scrollLeft <= 0) el.scrollLeft += loopDistance;
-        } else if (!shouldLoop && el.scrollLeft >= el.scrollWidth - el.clientWidth) {
+        const width = loopWidth.current;
+        if (looping && width > 0) {
+          // Reubica entre copias idénticas solo cuando el usuario no está interactuando.
+          if (el.scrollLeft >= width * 2) el.scrollLeft -= width;
+          if (el.scrollLeft < width * 0.25) el.scrollLeft += width;
+        } else if (!looping && el.scrollLeft >= el.scrollWidth - el.clientWidth) {
           el.scrollLeft = 0;
         }
       }
-
-      raf = requestAnimationFrame(step);
+      raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(step);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      raf = requestAnimationFrame(tick);
+    }
+
     return () => {
       cancelAnimationFrame(raf);
-      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+      observer.disconnect();
     };
-  }, [speed, shouldLoop, items.length]);
+  }, [looping, speed, items.length]);
 
-  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" || event.pointerType === "pen") hoveredRef.current = true;
+  const pauseBriefly = (ms = 4500) => {
+    interactingUntil.current = performance.now() + ms;
   };
 
-  const handlePointerLeave = () => {
-    hoveredRef.current = false;
-    if (dragRef.current.active) {
-      dragRef.current.active = false;
-      pauseForInteraction(1200);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pauseBriefly();
+    if (e.pointerType === "touch") {
+      touching.current = true;
+      return;
     }
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    dragging.current = true;
+    dragStart.current = { x: e.clientX, scroll: e.currentTarget.scrollLeft };
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pauseForInteraction(5000);
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-
-    dragRef.current = {
-      active: true,
-      startX: event.clientX,
-      startScroll: event.currentTarget.scrollLeft,
-      moved: false,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return;
+    e.preventDefault();
+    e.currentTarget.scrollLeft = dragStart.current.scroll - (e.clientX - dragStart.current.x);
+    pauseBriefly();
   };
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const distance = event.clientX - dragRef.current.startX;
-    if (Math.abs(distance) > 4) dragRef.current.moved = true;
-    if (dragRef.current.moved) {
-      event.preventDefault();
-      event.currentTarget.scrollLeft = dragRef.current.startScroll - distance;
+  const onPointerUp = () => {
+    dragging.current = false;
+    touching.current = false;
+    pauseBriefly(3500);
+  };
+
+  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    // Deja pasar el scroll horizontal nativo del trackpad. La rueda vertical
+    // se convierte en desplazamiento horizontal para mouse tradicional.
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
+      e.preventDefault();
+      e.currentTarget.scrollLeft += e.deltaY;
     }
+    pauseBriefly();
   };
 
-  const finishPointer = () => {
-    if (!dragRef.current.active) return;
-    const didMove = dragRef.current.moved;
-    dragRef.current.active = false;
-    if (didMove) {
-      suppressClickRef.current = true;
-      window.setTimeout(() => { suppressClickRef.current = false; }, 120);
-    }
-    pauseForInteraction(5000);
-  };
-
-  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    pauseForInteraction(5000);
-    const amount = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (amount !== 0) {
-      event.preventDefault();
-      event.currentTarget.scrollLeft += amount;
-    }
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const el = event.currentTarget;
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      pauseForInteraction(5000);
-      el.scrollLeft -= 180;
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      pauseForInteraction(5000);
-      el.scrollLeft += 180;
-    } else if (event.key === "Home" || event.key === "End") {
-      pauseForInteraction(5000);
-    }
-  };
-
-  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (suppressClickRef.current) {
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClickRef.current = false;
-    }
-  };
-
-  const group = (copy: string) => (
+  const renderGroup = (name: string, hidden = false) => (
     <div
-      key={copy}
-      data-marquee-group="true"
+      key={name}
+      data-marquee-group={name}
       className="flex w-max shrink-0 gap-3"
-      aria-hidden={copy !== "main" ? true : undefined}
+      aria-hidden={hidden || undefined}
     >
       {items}
     </div>
@@ -160,29 +126,43 @@ export default function MarqueeRow({
 
   return (
     <div
-      ref={scrollerRef}
+      ref={ref}
       tabIndex={0}
       role="region"
-      aria-label="Carrusel de negocios. Arrastra con el mouse o desliza con el dedo para avanzar y retroceder."
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={finishPointer}
-      onPointerCancel={finishPointer}
-      onWheel={handleWheel}
-      onKeyDown={handleKeyDown}
-      onClickCapture={handleClickCapture}
+      aria-label="Negocios. Desliza horizontalmente hacia la izquierda o derecha. Con mouse, mantén presionado y arrastra."
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") hovered.current = true;
+      }}
+      onPointerLeave={() => {
+        hovered.current = false;
+        dragging.current = false;
+      }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onWheel={onWheel}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") pauseBriefly();
+      }}
       className="flex gap-3 overflow-x-auto no-scrollbar px-4 pb-2"
       style={{
+        overflowY: "hidden",
         scrollBehavior: "auto",
         WebkitOverflowScrolling: "touch",
         overscrollBehaviorX: "contain",
-        touchAction: "pan-x pan-y",
+        touchAction: "pan-x",
         cursor: "grab",
+        userSelect: "none",
       }}
     >
-      {shouldLoop ? <>{group("before")}{group("main")}{group("after")}</> : group("main")}
+      {looping ? (
+        <>
+          {renderGroup("before", true)}
+          {renderGroup("main")}
+          {renderGroup("after", true)}
+        </>
+      ) : renderGroup("main")}
     </div>
   );
 }
