@@ -53,7 +53,7 @@
 .ly-home .ly-featured-card p { font-size:10px; }
 .ly-home nav.fixed { border:1px solid rgba(255,255,255,.15); border-radius:999px; bottom:max(.65rem,env(safe-area-inset-bottom)); left:50%; width:calc(100% - 2rem); max-width:430px; transform:translateX(-50%); background:rgba(30,48,62,.94) !important; box-shadow:0 8px 28px rgba(18,35,48,.24); color:#fff; }
 .ly-home nav.fixed a { color:rgba(255,255,255,.72); }
-.ly-home nav.fixed a.text-\\[\\#2B6E80\\] { color:#ff8a78 !important; }
+.ly-home nav.fixed a:first-child { color:#ff8a78 !important; }
 @media (min-width:700px) {
   .ly-home-header { padding:1.35rem 2rem 1rem; }
   .ly-home-brand-name { font-size:1.9rem; }
