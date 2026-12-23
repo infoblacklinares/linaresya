@@ -120,3 +120,103 @@
  .ly-home-register-cta { font-size:8px;padding:.5rem; }
 }
 @media (prefers-reduced-motion:reduce) { .ly-home * { scroll-behavior:auto !important;transition:none !important; } }
+
+
+/* LY-GLASS-01 — glassmorphism real sin alterar la estructura ni el orden de portada.
+   Esta capa va al final para prevalecer sobre los estilos heredados del tema. */
+.ly-home {
+  --ly-glass-line: rgba(255,255,255,.72);
+  --ly-glass-shadow: 0 14px 38px rgba(72,65,118,.12);
+  background:
+    radial-gradient(ellipse at 8% 10%, rgba(244,165,196,.22), transparent 34rem),
+    radial-gradient(ellipse at 92% 26%, rgba(153,166,245,.22), transparent 36rem),
+    linear-gradient(160deg,#f7f5ff 0%,#fffafd 48%,#f3f6ff 100%) !important;
+}
+.ly-home .ly-home-header {
+  background: linear-gradient(135deg,rgba(255,255,255,.78),rgba(244,239,255,.58)) !important;
+  border: 1px solid var(--ly-glass-line) !important;
+  border-radius: 0 0 30px 30px !important;
+  box-shadow: var(--ly-glass-shadow) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(155%) !important;
+  backdrop-filter: blur(26px) saturate(155%) !important;
+}
+.ly-home .ly-home-location,
+.ly-home .ly-home-icon-button,
+.ly-home .ly-home-quick-links a,
+.ly-home .ly-home-search > div > div:first-child {
+  background: rgba(255,255,255,.58) !important;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  box-shadow: 0 6px 20px rgba(91,82,143,.08) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+}
+.ly-home .ly-home-category-tile,
+.ly-home .ly-home-register-banner {
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow: 0 12px 28px rgba(91,82,143,.10) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+}
+.ly-home .ly-home-category-tile {
+  background-color: rgba(255,255,255,.48) !important;
+}
+.ly-home .ly-home-category-gastronomia { background-image: linear-gradient(135deg,rgba(255,218,232,.68),rgba(255,255,255,.46)) !important; }
+.ly-home .ly-home-category-comercio { background-image: linear-gradient(135deg,rgba(225,215,255,.72),rgba(255,255,255,.46)) !important; }
+.ly-home .ly-home-category-servicios { background-image: linear-gradient(135deg,rgba(213,229,255,.72),rgba(255,255,255,.46)) !important; }
+.ly-home .ly-home-category-bienestar { background-image: linear-gradient(135deg,rgba(211,241,231,.72),rgba(255,255,255,.46)) !important; }
+.ly-home .ly-home-register-banner {
+  background: linear-gradient(115deg,rgba(255,255,255,.68),rgba(247,224,245,.52),rgba(221,231,255,.58)) !important;
+}
+.ly-home .ly-home-story-ring,
+.ly-home .ly-home-story-add-ring {
+  box-shadow: 0 5px 18px rgba(157,111,195,.25) !important;
+}
+.ly-home .ly-home-story-photo,
+.ly-home .ly-home-story-add-circle {
+  border-color: rgba(255,255,255,.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.38),0 5px 18px rgba(83,76,130,.10) !important;
+}
+.ly-home .ly-featured-card {
+  border: 1px solid rgba(255,255,255,.86) !important;
+  background: rgba(255,255,255,.58) !important;
+  box-shadow: 0 14px 32px rgba(75,69,126,.13) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+}
+.ly-home .ly-featured-premium,
+.ly-home .ly-featured-category {
+  background: rgba(255,255,255,.72) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+}
+.ly-home nav.fixed {
+  background: rgba(255,255,255,.66) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow: 0 16px 42px rgba(72,65,118,.20) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+}
+.ly-home .ly-promo-top > section,
+.ly-home .ly-home-side-promos > *,
+.ly-home .ly-open-now article,
+.ly-home .ly-home-review-card,
+.ly-home section a.rounded-2xl,
+.ly-home section .rounded-2xl.bg-white {
+  border-color: rgba(255,255,255,.78);
+  box-shadow: 0 10px 28px rgba(76,70,119,.09);
+}
+@media (min-width:700px) {
+  .ly-home .ly-home-header { border-radius: 30px !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ly-home .ly-home-header,
+  .ly-home .ly-home-category-tile,
+  .ly-home .ly-home-register-banner,
+  .ly-home .ly-featured-card,
+  .ly-home nav.fixed {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: rgba(255,255,255,.94) !important;
+  }
+}
