@@ -467,8 +467,8 @@ export default async function Home() {
 
       {/* Inicio: cabecera, historias y categorías en el primer recorrido móvil */}
       <Hero totalNegocios={totalNegocios} abiertosAhora={abiertosCount} verificados={verificadosCount ?? 0} />
-      <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
       <StoriesBar historias={historias} />
+      <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
 
       {/* Carrusel principal: negocios reales con fotografía disponible */}
       <div className="mx-auto w-full max-w-2xl lg:max-w-full">
