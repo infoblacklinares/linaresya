@@ -272,7 +272,13 @@ export default async function Home() {
     ...shuffle(destacadosBase.filter(n => !esPremium(n) && !n.verificado)),
   ];
   // Nuevos en LinaresYa: solo incorporaciones de los últimos 14 días.
-  const recientes = ((recientesData ?? []) as unknown[]).map(toNegocio);
+  const recientes = Array.from(
+    new Map(
+      ((recientesData ?? []) as unknown[])
+        .map(toNegocio)
+        .map((negocio) => [negocio.id, negocio] as const)
+    ).values()
+  );
 
   const ofertas: OfertaHome[] = ((ofertasData ?? []) as unknown[]).map(r => {
     const x   = r as Record<string, unknown>;
