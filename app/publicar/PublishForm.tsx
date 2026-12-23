@@ -42,11 +42,12 @@ export default function PublishForm({categorias,esAdmin=false,origen="formulario
    if(!categoria){setLocalError("Selecciona la categoría de tu negocio.");return;}
   }
   if(step===1){
-   if(whatsapp.trim()&&!normalizarWhatsApp(whatsapp).ok){setLocalError(normalizarWhatsApp(whatsapp).error);return;}
+   if(whatsapp.trim()){const wa=normalizarWhatsApp(whatsapp);if(!wa.ok){setLocalError(wa.error);return;}}
    if(telefono.trim()&&!normalizarTelefono(telefono).ok){setLocalError(normalizarTelefono(telefono).error);return;}
    if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setLocalError("Revisa el correo electrónico.");return;}
   }
   if(step===2&&direccion.trim().length>180){setLocalError("La dirección es demasiado larga.");return;}
+  if(step===3){const web=normalizarSitioWeb(sitio);if(!web.ok){setLocalError(web.error);return;}const ig=normalizarInstagram(instagram);if(!ig.ok){setLocalError(ig.error);return;}}
   setStep(s=>Math.min(3,s+1));
  };
  const back=()=>{setLocalError("");setStep(s=>Math.max(0,s-1));};
@@ -110,9 +111,9 @@ export default function PublishForm({categorias,esAdmin=false,origen="formulario
    <label className="ly-reg-field"><span>Información adicional <small>(Opcional)</small></span><input name="disponibilidad" placeholder="Ej: Atención con cita previa" value={disponibilidad} onChange={e=>setDisponibilidad(e.target.value)}/></label>
    <div className="ly-reg-summary"><strong>Resumen de tu registro</strong><p><b>Negocio:</b> {nombre||"—"}</p><p><b>Categoría:</b> {categorias.find(c=>String(c.id)===categoria)?.nombre||"—"}</p><p><b>WhatsApp:</b> {whatsapp||"No indicado"}</p><p><b>Ubicación:</b> {direccion|| (aDomicilio?"Atención a domicilio":"Por definir")}</p></div>
    {!esAdmin&&<label className="ly-reg-privacy"><input type="checkbox" name="acepta_privacidad" checked={acepta} onChange={e=>setAcepta(e.target.checked)}/><span>Acepto la <Link href="/privacidad" target="_blank">Política de Privacidad</Link> y autorizo que los datos del negocio se muestren en LinaresYa.</span></label>}
-   {siteKey&&<><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" async defer/><div className="cf-turnstile ly-reg-captcha" data-sitekey={siteKey} data-theme="light"/></>}
   </div>
 
+  {step===3&&siteKey&&<><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" async defer/><div className="cf-turnstile ly-reg-captcha" data-sitekey={siteKey} data-theme="light"/></>}
   <div className="ly-reg-actions">
    {step>0&&<button type="button" className="ly-reg-secondary" onClick={back}>← Volver</button>}
    {step<3?<button type="button" className="ly-reg-primary" onClick={next}>Continuar al paso {step+2}: {STEPS[step+1]} <span>→</span></button>:
