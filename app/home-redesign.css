@@ -109,3 +109,59 @@
 .ly-business-scroll .ly-reference-business-card img{user-select:none;-webkit-user-drag:none}
 .ly-reference-professional .ly-business-scroll .ly-reference-business-card{animation:none!important}
 @media(min-width:700px){.ly-business-scroll .ly-reference-business-card{flex-basis:176px}}
+
+/* Historias LinaresYa: burbujas circulares estilo Instagram */
+.ly-home-stories{padding:.95rem 0 1.05rem!important}
+.ly-stories-heading{display:flex;align-items:center;justify-content:space-between;margin:0 1rem .8rem!important}
+.ly-stories-heading h2{font-size:17px!important;font-weight:850!important;letter-spacing:-.035em!important;color:#26313e!important}
+.ly-home-stories-track{
+  display:flex!important;align-items:flex-start!important;gap:15px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;padding:2px 16px 8px!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+}
+.ly-home-stories-track::-webkit-scrollbar{display:none}
+.ly-home-story,.ly-home-story-add{
+  display:flex!important;flex:0 0 70px!important;width:70px!important;min-width:70px!important;
+  flex-direction:column!important;align-items:center!important;gap:6px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  scroll-snap-align:start;text-decoration:none!important;
+}
+.ly-home-story-ring,.ly-home-story-add-ring{
+  display:grid!important;place-items:center!important;flex:0 0 68px!important;
+  width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;
+  padding:3px!important;border-radius:50%!important;
+  background:conic-gradient(from 20deg,#feda75 0%,#fa7e1e 22%,#d62976 48%,#962fbf 72%,#4f5bd5 88%,#feda75 100%)!important;
+  box-shadow:0 3px 10px rgba(60,45,90,.13)!important;
+}
+.ly-home-story-photo{
+  display:grid!important;place-items:center!important;position:relative!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  overflow:hidden!important;border:2px solid #fff!important;border-radius:50%!important;
+  aspect-ratio:1/1!important;background:#f2f3f5!important;
+  font-size:22px!important;line-height:1!important;
+}
+.ly-home-story-photo img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:center!important;border-radius:50%!important;
+}
+.ly-home-story>span:last-child,.ly-home-story-add>span:last-child{
+  display:block!important;width:70px!important;max-width:70px!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  text-align:center!important;font-size:10px!important;line-height:1.25!important;
+  font-weight:650!important;color:#374151!important;
+}
+.ly-home-story-add-ring{
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#cbd5e1,#94a3b8) border-box!important;
+  border:1px dashed #aab3c0!important;box-shadow:none!important;
+}
+.ly-home-story-add-circle{
+  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+  border:0!important;border-radius:50%!important;background:#f4f6f8!important;
+  color:#687586!important;font-size:29px!important;font-weight:300!important;line-height:1!important;
+}
+.ly-home-story:focus-visible,.ly-home-story-add:focus-visible{outline:2px solid #d62976!important;outline-offset:4px!important;border-radius:12px!important}
+@media(min-width:700px){
+ .ly-home-story,.ly-home-story-add{flex-basis:78px!important;width:78px!important;min-width:78px!important}
+ .ly-home-story-ring,.ly-home-story-add-ring{width:72px!important;height:72px!important;flex-basis:72px!important;min-width:72px!important;min-height:72px!important}
+ .ly-home-story>span:last-child,.ly-home-story-add>span:last-child{width:78px!important;max-width:78px!important}
+}
