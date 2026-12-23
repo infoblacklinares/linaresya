@@ -79,12 +79,8 @@ export default function MarqueeRow({
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    pauseBriefly();
-    if (e.pointerType === "touch") {
-      touching.current = true;
-      return;
-    }
     if (e.pointerType !== "mouse" || e.button !== 0) return;
+    pauseBriefly();
     dragging.current = true;
     dragStart.current = { x: e.clientX, scroll: e.currentTarget.scrollLeft };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -99,8 +95,25 @@ export default function MarqueeRow({
 
   const onPointerUp = () => {
     dragging.current = false;
+    pauseBriefly(1200);
+  };
+
+  // Touch tiene su propio ciclo: no usamos pointercancel para liberar el dedo,
+  // porque el navegador puede emitirlo al iniciar el scroll nativo horizontal.
+  const onTouchStart = () => {
+    touching.current = true;
+    interactingUntil.current = Number.POSITIVE_INFINITY;
+  };
+
+  const onTouchMove = () => {
+    // Mientras el dedo siga apoyado, el autoplay queda completamente bloqueado.
+    touching.current = true;
+    interactingUntil.current = Number.POSITIVE_INFINITY;
+  };
+
+  const onTouchEnd = () => {
     touching.current = false;
-    pauseBriefly(3500);
+    pauseBriefly(2200);
   };
 
   const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -141,6 +154,10 @@ export default function MarqueeRow({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
       onWheel={onWheel}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") pauseBriefly();
@@ -150,7 +167,7 @@ export default function MarqueeRow({
         overflowY: "hidden",
         scrollBehavior: "auto",
         WebkitOverflowScrolling: "touch",
-        overscrollBehaviorX: "contain",
+        overscrollBehaviorX: "auto",
         touchAction: "pan-x",
         cursor: "grab",
         userSelect: "none",
