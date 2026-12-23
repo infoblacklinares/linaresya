@@ -17,7 +17,7 @@ const accesos = [
   { label: "Reparaciones", href: "/buscar?q=reparaciones" },
 ];
 
-export default function Hero() {
+export default function Hero({}: HeroProps) {
   return (
     <header className="ly-home-header">
       <div className="ly-home-header-inner">
