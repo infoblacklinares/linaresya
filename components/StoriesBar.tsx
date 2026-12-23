@@ -51,20 +51,20 @@ export default function StoriesBar({ historias }: { historias: Historia[] }) {
 
   return (
     <>
-      <div className="pt-4">
+      <div className="ly-home-stories">
         <div className="flex items-center gap-2 px-4 mb-2">
-          <h2 className="text-sm font-black text-[#1A1410]">Historias</h2>
-          <span className="rounded-full bg-[#F4B860]/20 px-2 py-0.5 text-[9px] font-extrabold text-[#8B5E0A]">⭐ Premium</span>
+          <h2 className="text-base font-extrabold text-[#17232b]">Historias de hoy</h2>
+          
         </div>
-        <div className="flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
+        <div className="ly-home-stories-track">
           {/* CTA: agrega tu historia (beneficio premium) */}
-          <Link href="/premium" className="flex shrink-0 flex-col items-center gap-1.5 w-[68px]">
-            <span className="rounded-full p-[2.5px] border-2 border-dashed border-[#F4B860]">
-              <span className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#F4B860]/10 text-2xl font-black text-[#8B5E0A]">
+          <Link href="/premium" className="ly-home-story-add">
+            <span className="ly-home-story-add-ring">
+              <span className="ly-home-story-add-circle">
                 +
               </span>
             </span>
-            <span className="w-full truncate text-center text-[10px] font-semibold text-[#8B5E0A]">
+            <span className="w-full truncate text-center text-[10px] font-semibold text-slate-600">
               Tu historia
             </span>
           </Link>
@@ -77,18 +77,18 @@ export default function StoriesBar({ historias }: { historias: Historia[] }) {
               animate={{ opacity: 1, scale: 1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 300, damping: 20, delay: i * 0.05 }}
-              className="flex shrink-0 flex-col items-center gap-1.5 w-[68px]"
+              className="ly-home-story"
             >
               {/* Anillo degradado estilo IG en dorado premium */}
-              <span className="rounded-full p-[2.5px] bg-gradient-to-tr from-[#F4B860] via-[#C05A46] to-[#F4B860]">
-                <span className="flex h-[58px] w-[58px] items-center justify-center overflow-hidden rounded-full border-2 border-white bg-[#F0EDE8] text-2xl">
+              <span className="ly-home-story-ring">
+                <span className="ly-home-story-photo">
                   {g.foto
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={g.foto} alt={g.nombre} className="h-full w-full object-cover" />
                     : g.emoji}
                 </span>
               </span>
-              <span className="w-full truncate text-center text-[10px] font-semibold text-[#6B5E57]">
+              <span className="w-full truncate text-center text-[11px] font-semibold text-slate-700">
                 {g.nombre}
               </span>
             </motion.button>
