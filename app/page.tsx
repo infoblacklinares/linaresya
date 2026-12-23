@@ -470,10 +470,30 @@ export default async function Home() {
       <StoriesBar historias={historias} />
       <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
 
-      {/* Carrusel principal: negocios reales con fotografía disponible */}
+      {/* Negocios profesionales: exclusivamente planes Premium vigentes */}
       <div className="mx-auto w-full max-w-2xl lg:max-w-full">
         <HomeBusinessCarousel
-          slides={destacados.filter((n) => Boolean(n.foto_portada)).slice(0, 5).map((n) => ({
+          title="Negocios profesionales"
+          professional
+          slides={destacados.filter((n) => esPremium(n) && Boolean(n.foto_portada)).slice(0, 8).map((n) => ({
+            id: n.id,
+            nombre: n.nombre,
+            slug: n.slug,
+            categoriaSlug: n.categorias?.slug ?? "",
+            categoriaNombre: n.categorias?.nombre ?? "Negocio local",
+            descripcion: n.descripcion,
+            foto: n.foto_portada as string,
+            premium: true,
+            verificado: n.verificado,
+          }))}
+        />
+      </div>
+
+      {/* Negocios destacados: todos los negocios con fotografía disponible */}
+      <div className="mx-auto w-full max-w-2xl lg:max-w-full">
+        <HomeBusinessCarousel
+          title="Negocios destacados"
+          slides={destacados.filter((n) => Boolean(n.foto_portada)).slice(0, 8).map((n) => ({
             id: n.id,
             nombre: n.nombre,
             slug: n.slug,
