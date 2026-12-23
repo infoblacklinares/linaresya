@@ -59,3 +59,11 @@
 .ly-home nav.fixed>div{padding:.3rem .45rem!important}.ly-home nav.fixed a{display:flex;min-height:44px;align-items:center;justify-content:center;gap:.12rem;border-radius:18px;color:#c3ccd7}.ly-home nav.fixed a:first-child{background:rgba(255,255,255,.14);color:#f17c6f!important}.ly-home nav.fixed a span:last-child{font-size:9px;font-weight:700}
 .ly-home .ly-showcase-grid>.ly-featured-section{display:none}
 @media(min-width:700px){.ly-reference-header{margin:1rem auto 0;border:1px solid #e8ebef;border-radius:20px;padding:1.25rem 1.5rem}.ly-reference-categories{padding:1rem 1.5rem}.ly-reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ly-reference-category{min-height:84px}.ly-reference-business-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.ly-reference-business-card{min-width:0}.ly-reference-business-photo{height:160px}}
+
+/* Carrusel premium exclusivo: negocios profesionales */
+.ly-reference-professional{padding-top:.45rem!important}
+.ly-reference-professional .ly-reference-featured-heading h2{display:flex;align-items:center;gap:.35rem}
+.ly-reference-professional .ly-reference-featured-heading h2 svg{color:#b58a42}
+.ly-reference-professional .ly-reference-business-card{border-color:#eadbb8;box-shadow:0 4px 14px rgba(142,105,43,.10)}
+.ly-reference-professional .ly-reference-business-photo>span.ly-professional-badge{background:linear-gradient(110deg,#b88a42,#e2c27d);color:#fff}
+.ly-reference-professional .ly-reference-business-info em{background:#f8efd9;color:#8c682d}
