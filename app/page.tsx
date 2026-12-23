@@ -467,8 +467,8 @@ export default async function Home() {
 
       {/* Inicio: cabecera, historias y categorías en el primer recorrido móvil */}
       <Hero totalNegocios={totalNegocios} abiertosAhora={abiertosCount} verificados={verificadosCount ?? 0} />
-      <StoriesBar historias={historias} />
       <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
+      <StoriesBar historias={historias} />
 
       {/* Promociones locales debajo del acceso principal, sin desplazar buscador e historias */}
       <div className="ly-promo-top">
