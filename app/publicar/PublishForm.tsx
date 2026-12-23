@@ -42,13 +42,13 @@ export default function PublishForm({categorias,esAdmin=false,origen="formulario
    if(!categoria){setLocalError("Selecciona la categoría de tu negocio.");return;}
   }
   if(step===1){
-   if(!whatsapp.trim()){setLocalError("Ingresa un número de WhatsApp para que los clientes puedan contactarte.");return;}const wa=normalizarWhatsApp(whatsapp);if(!wa.ok){setLocalError(wa.error);return;}
-   if(telefono.trim()&&!normalizarTelefono(telefono).ok){setLocalError(normalizarTelefono(telefono).error);return;}
+   if(!whatsapp.trim()){setLocalError("Ingresa un número de WhatsApp para que los clientes puedan contactarte.");return;}const wa=normalizarWhatsApp(whatsapp);if(wa.ok===false){setLocalError(wa.error);return;}
+   if(telefono.trim()){const tel=normalizarTelefono(telefono);if(tel.ok===false){setLocalError(tel.error);return;}}
    if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setLocalError("Revisa el correo electrónico.");return;}
   }
   if(step===2&&!direccion.trim()&&!aDomicilio){setLocalError("Indica una dirección o activa la opción de atención a domicilio.");return;}
   if(step===2&&direccion.trim().length>180){setLocalError("La dirección es demasiado larga.");return;}
-  if(step===3){const web=normalizarSitioWeb(sitio);if(!web.ok){setLocalError(web.error);return;}const ig=normalizarInstagram(instagram);if(!ig.ok){setLocalError(ig.error);return;}}
+  if(step===3){const web=normalizarSitioWeb(sitio);if(web.ok===false){setLocalError(web.error);return;}const ig=normalizarInstagram(instagram);if(ig.ok===false){setLocalError(ig.error);return;}}
   setStep(s=>Math.min(3,s+1));
  };
  const back=()=>{setLocalError("");setStep(s=>Math.max(0,s-1));};
