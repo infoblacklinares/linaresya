@@ -470,12 +470,6 @@ export default async function Home() {
       <HomeCategories categories={cats.map((c) => ({ id: c.id, nombre: c.nombre, slug: c.slug, emoji: c.emoji }))} />
       <StoriesBar historias={historias} />
 
-      {/* Promociones locales debajo del acceso principal, sin desplazar buscador e historias */}
-      <div className="ly-promo-top">
-        <HomePromoCarousel />
-        <p className="mt-1.5 text-center text-[9px] font-semibold uppercase tracking-[.12em] text-[#a29b91]">Marcas y promociones locales</p>
-      </div>
-
       {/* Carrusel principal: negocios reales con fotografía disponible */}
       <div className="mx-auto w-full max-w-2xl lg:max-w-full">
         <HomeBusinessCarousel
