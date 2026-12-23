@@ -96,3 +96,16 @@
  .ly-reference-business-card{animation:none!important;transition:none!important}
  .ly-reference-marquee{overflow-x:auto;mask-image:none}
 }
+
+
+/* Carruseles de negocios: scroll táctil NATIVO en ambas direcciones.
+   El autoplay se controla con scrollLeft desde el componente, nunca con transform CSS. */
+.ly-business-scroll{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;mask-image:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
+.ly-business-scroll::-webkit-scrollbar{display:none}
+.ly-business-scroll:active{cursor:grabbing}
+.ly-business-scroll .ly-reference-marquee-track{display:flex;width:max-content;animation:none!important;transform:none!important;will-change:auto}
+.ly-business-scroll .ly-reference-marquee-group{display:flex;flex:0 0 auto;gap:.62rem;padding-right:.62rem}
+.ly-business-scroll .ly-reference-business-card{flex:0 0 132px;scroll-snap-align:start}
+.ly-business-scroll .ly-reference-business-card img{user-select:none;-webkit-user-drag:none}
+.ly-reference-professional .ly-business-scroll .ly-reference-business-card{animation:none!important}
+@media(min-width:700px){.ly-business-scroll .ly-reference-business-card{flex-basis:176px}}
