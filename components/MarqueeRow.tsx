@@ -78,8 +78,6 @@ export default function MarqueeRow({
 
   const handlePointerLeave = () => {
     hoveredRef.current = false;
-    // Si el usuario estaba arrastrando, mantenemos una pausa breve al soltar.
-    pauseForInteraction(1800);
   };
 
   const handlePointerDown = () => pauseForInteraction(6500);
