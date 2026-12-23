@@ -2,632 +2,122 @@
 
 import Script from "next/script";
 import Link from "next/link";
+import { useActionState, useState } from "react";
 import LinkDueno from "@/components/LinkDueno";
-import { useActionState, useCallback, useState } from "react";
 import { publicarNegocio, type PublicarState } from "./actions";
-import ScheduleFields from "./ScheduleFields";
 import PhotoUpload from "./PhotoUpload";
 import { normalizarInstagram } from "@/lib/instagram";
-import {
-  normalizarSitioWeb,
-  normalizarTelefono,
-  normalizarWhatsApp,
-} from "@/lib/contacto";
+import { normalizarSitioWeb, normalizarTelefono, normalizarWhatsApp } from "@/lib/contacto";
 
-type Categoria = {
-  id: number;
-  nombre: string;
-  slug: string;
-  emoji: string;
-};
+type Categoria = { id:number; nombre:string; slug:string; emoji:string };
+const INITIAL:PublicarState={ok:false};
+const STEPS=["Tu negocio","Contacto","Ubicación","Detalles"];
 
-const estadoInicial: PublicarState = { ok: false };
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-type CoreKey = "nombre" | "categoria_id" | "whatsapp" | "direccion";
-
-const CORE: {
-  key: CoreKey;
-  label: string;
-  required: boolean;
-  placeholder: string;
-  hint?: string;
-  tipo?: "text" | "tel";
-  isSelect?: boolean;
-}[] = [
-  {
-    key: "nombre",
-    label: "¿Cómo se llama tu negocio?",
-    required: true,
-    placeholder: "Ej: Pizzería Don Vittorio",
-    tipo: "text",
-  },
-  {
-    key: "categoria_id",
-    label: "¿A qué se dedica?",
-    required: true,
-    placeholder: "",
-    isSelect: true,
-  },
-  {
-    key: "whatsapp",
-    label: "¿Tu WhatsApp?",
-    required: false,
-    placeholder: "9 1234 5678",
-    hint: "Es el botón que más usan los clientes",
-    tipo: "tel",
-  },
-  {
-    key: "direccion",
-    label: "¿Dónde te ubican?",
-    required: false,
-    placeholder: "Ej: Independencia 123, Linares",
-    hint: "Si trabajas solo a domicilio, déjala vacía",
-    tipo: "text",
-  },
-];
-
-function lleno(key: CoreKey, valor: string): boolean {
-  if (key === "nombre") return valor.trim().length >= 3;
-  return valor.trim().length > 0;
-}
-
-/**
- * Formulario de publicacion — revelado progresivo.
- *
- * Solo se ve un campo core a la vez: el siguiente aparece cuando el actual
- * es valido (o el usuario lo omite, si es opcional). Con nombre + categoria
- * listos se habilita el bloque plegable "Agregar mas detalles".
- *
- * IMPORTANTE: el bloque de detalles se oculta con CSS, no se desmonta. Sus
- * campos (sobre todo los horarios y las URLs de fotos ya subidas) tienen que
- * seguir en el DOM para que viajen en el FormData aunque este cerrado.
- */
-export default function PublishForm({
-  categorias,
-  esAdmin = false,
-  origen = "formulario",
-}: {
-  categorias: Categoria[];
-  esAdmin?: boolean;
-  /** De donde llego el alta. "popup" cuando vino del aviso de la portada. */
-  origen?: "popup" | "formulario";
-}) {
-  const [state, formAction, isPending] = useActionState(
-    publicarNegocio,
-    estadoInicial,
-  );
-  const turnstileSiteKey = esAdmin
-    ? undefined
-    : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-
-  const [values, setValues] = useState({
-    nombre: "",
-    categoria_id: "",
-    whatsapp: "",
-    direccion: "",
-    email: "",
-    telefono: "",
-    sitio_web: "",
-    instagram: "",
-    a_domicilio: false,
-    acepta_privacidad: false,
-  });
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [omitidos, setOmitidos] = useState<Record<string, boolean>>({});
-  const [detallesAbiertos, setDetallesAbiertos] = useState(false);
-  const [horarioOk, setHorarioOk] = useState(true);
-
-  const set = (key: string, valor: string | boolean) =>
-    setValues((v) => ({ ...v, [key]: valor }));
-  const tocar = (key: string) => setTouched((t) => ({ ...t, [key]: true }));
-
-  // setState es estable: ScheduleFields lo llama dentro de un effect.
-  const onHorarioValid = useCallback((ok: boolean) => setHorarioOk(ok), []);
-
-  if (state.ok) {
-    return (
-      <div className="mx-4 mt-6 rounded-3xl bg-white border border-[#F0EDE8] shadow-[0_4px_24px_rgba(0,0,0,0.08)] p-8 text-center">
-        <div className="text-5xl mb-3">{"\u{2705}"}</div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#1A1410]">
-          {esAdmin ? "Negocio creado" : "¡Listo! Solicitud enviada"}
-        </h2>
-        <p className="mt-2 text-sm text-[#6B5E57]">
-          {esAdmin
-            ? "El negocio quedó activo y ya aparece en el sitio."
-            : "Revisamos tu negocio y lo activamos en las próximas horas. Mientras tanto, ya puedes completar fotos y horarios tú mismo."}
-        </p>
-
-        {state.editarUrl && <LinkDueno url={state.editarUrl} />}
-        <a
-          href={esAdmin ? "/admin" : "/"}
-          className="mt-5 inline-flex items-center justify-center rounded-full bg-[#1A1410] text-white text-sm font-bold px-6 py-3"
-        >
-          {esAdmin ? "Volver al admin" : "Volver al inicio"}
-        </a>
-        {esAdmin && (
-          <Link
-            href="/admin/negocio/nuevo"
-            className="mt-3 block text-sm font-semibold text-[#2B6E80]"
-          >
-            + Agregar otro negocio
-          </Link>
-        )}
-      </div>
-    );
+export default function PublishForm({categorias,esAdmin=false,origen="formulario"}:{
+ categorias:Categoria[]; esAdmin?:boolean; origen?:"popup"|"formulario";
+}){
+ const [state,formAction,isPending]=useActionState(publicarNegocio,INITIAL);
+ const [step,setStep]=useState(0);
+ const [nombre,setNombre]=useState("");
+ const [categoria,setCategoria]=useState("");
+ const [whatsapp,setWhatsapp]=useState("");
+ const [telefono,setTelefono]=useState("");
+ const [email,setEmail]=useState("");
+ const [direccion,setDireccion]=useState("");
+ const [aDomicilio,setADomicilio]=useState(false);
+ const [zona,setZona]=useState("");
+ const [descripcion,setDescripcion]=useState("");
+ const [tipo,setTipo]=useState<"negocio"|"independiente">("negocio");
+ const [sitio,setSitio]=useState("");
+ const [instagram,setInstagram]=useState("");
+ const [disponibilidad,setDisponibilidad]=useState("");
+ const [acepta,setAcepta]=useState(false);
+ const [localError,setLocalError]=useState("");
+ const siteKey=esAdmin?undefined:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+ const serverErrors=state.fieldErrors??{};
+ const next=()=>{
+  setLocalError("");
+  if(step===0){
+   if(nombre.trim().length<3){setLocalError("Escribe el nombre de tu negocio (mínimo 3 caracteres).");return;}
+   if(!categoria){setLocalError("Selecciona la categoría de tu negocio.");return;}
   }
-
-  const fe = state.fieldErrors ?? {};
-
-  // ── Errores en vivo (solo despues de onBlur) ─────────────────────
-  const errores: Record<string, string> = {};
-  if (touched.nombre && !lleno("nombre", values.nombre))
-    errores.nombre = "Ingresa al menos 3 caracteres.";
-  if (touched.categoria_id && !values.categoria_id)
-    errores.categoria_id = "Elige una categoría.";
-  // Telefono, WhatsApp y sitio web: mismas reglas que el server action
-  // (lib/contacto.ts), para que la pantalla no acepte algo que despues se rechaza.
-  if (touched.whatsapp && values.whatsapp) {
-    const wa = normalizarWhatsApp(values.whatsapp);
-    if (!wa.ok) errores.whatsapp = wa.error;
+  if(step===1){
+   if(whatsapp.trim()&&!normalizarWhatsApp(whatsapp).ok){setLocalError(normalizarWhatsApp(whatsapp).error);return;}
+   if(telefono.trim()&&!normalizarTelefono(telefono).ok){setLocalError(normalizarTelefono(telefono).error);return;}
+   if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setLocalError("Revisa el correo electrónico.");return;}
   }
-  if (touched.telefono && values.telefono) {
-    const tel = normalizarTelefono(values.telefono);
-    if (!tel.ok) errores.telefono = tel.error;
-  }
-  if (touched.email && values.email && !EMAIL_RE.test(values.email))
-    errores.email = "Ese email no parece válido.";
-  if (touched.sitio_web && values.sitio_web) {
-    const web = normalizarSitioWeb(values.sitio_web);
-    if (!web.ok) errores.sitio_web = web.error;
-  }
-  // Mismo normalizador que usa el server action, para que lo que se ve en
-  // pantalla y lo que se guarda no puedan discrepar.
-  if (touched.instagram && values.instagram) {
-    const ig = normalizarInstagram(values.instagram);
-    if (!ig.ok) errores.instagram = ig.error;
-  }
+  if(step===2&&direccion.trim().length>180){setLocalError("La dirección es demasiado larga.");return;}
+  setStep(s=>Math.min(3,s+1));
+ };
+ const back=()=>{setLocalError("");setStep(s=>Math.max(0,s-1));};
 
-  const err = (key: string) => errores[key] || fe[key] || "";
+ if(state.ok)return <section className="ly-reg-card ly-reg-success">
+  <div className="ly-reg-success-icon">✓</div><h2>{esAdmin?"Negocio creado":"¡Solicitud enviada!"}</h2>
+  <p>{esAdmin?"El negocio quedó activo y ya aparece en LinaresYa.":"Recibimos los datos de tu negocio. Revisaremos la solicitud y te avisaremos cuando esté publicada."}</p>
+  {state.editarUrl&&<LinkDueno url={state.editarUrl}/>}
+  <Link href={esAdmin?"/admin":"/"} className="ly-reg-primary">Volver al inicio</Link>
+ </section>;
 
-  // ── Revelado progresivo ──────────────────────────────────────────
-  let visibles = 1;
-  for (let i = 0; i < CORE.length; i++) {
-    const c = CORE[i];
-    const ok = c.required
-      ? lleno(c.key, values[c.key])
-      : lleno(c.key, values[c.key]) || omitidos[c.key];
-    if (ok) visibles = i + 2;
-    else break;
-  }
-  visibles = Math.min(visibles, CORE.length);
+ return <form action={formAction} className="ly-reg-card">
+  <input type="hidden" name="origen" value={origen}/>
+  <input type="hidden" name="tipo" value={tipo}/>
+  <div className="ly-reg-topline">
+   <Link href="/" className="ly-reg-back">← <span>Volver</span></Link>
+   <Link href="/" className="ly-reg-exit">ⓘ <span>Guardar y salir</span></Link>
+  </div>
+  <div className="ly-reg-brand"><strong>Linares<span>Ya</span></strong><small>Conectando Linares</small></div>
+  <ol className="ly-reg-steps" aria-label="Pasos del registro">
+   {STEPS.map((label,i)=><li key={label} className={i===step?"active":i<step?"done":""}>
+    <span>{i<step?"✓":i+1}</span><small>{i+1}. {label}</small>
+   </li>)}
+  </ol>
+  <div className="ly-reg-progress-row"><strong>PASO {step+1} DE 4 · {["DATOS BÁSICOS","CONTACTO","UBICACIÓN","DETALLES FINALES"][step]}</strong><span>{(step+1)*25}%</span></div>
+  <div className="ly-reg-progress"><span style={{width:`${(step+1)*25}%`}}/></div>
+  <div className="ly-reg-heading">
+   <h1>{["Registra tu negocio gratis","¿Cómo pueden contactarte?","¿Dónde te encuentran?","Últimos detalles"][step]}</h1>
+   <p>{["Únete a la red local de Linares. Tu negocio podrá ser encontrado por vecinos de la ciudad.","Agrega al menos una forma de contacto para que tus futuros clientes puedan comunicarse.","Indica dónde atiendes. Si trabajas a domicilio, también puedes señalarlo.","Estos datos son opcionales. Puedes completar o modificar tu ficha más adelante."][step]}</p>
+  </div>
+  <div className="ly-reg-perks"><span>✓ Registro gratuito</span><i/> <span>Sin tarjeta</span><i/> <span>Revisión antes de publicar</span></div>
+  {state.error&&<div className="ly-reg-error" role="alert">{state.error}</div>}
+  {localError&&<div className="ly-reg-error" role="alert">{localError}</div>}
 
-  const coreListo =
-    lleno("nombre", values.nombre) && lleno("categoria_id", values.categoria_id);
-  const etapaActual = !coreListo
-    ? 0
-    : !lleno("whatsapp", values.whatsapp) && !omitidos.whatsapp
-      ? 1
-      : !lleno("direccion", values.direccion) && !omitidos.direccion
-        ? 2
-        : 3;
+  <div className="ly-reg-panel" style={{display:step===0?"block":"none"}}>
+   <label className="ly-reg-field"><span>¿Cómo se llama tu negocio? <b>*</b></span><input name="nombre" required minLength={3} maxLength={80} placeholder="Ej: Mileto Topografía" value={nombre} onChange={e=>setNombre(e.target.value)}/>{serverErrors.nombre&&<small>{serverErrors.nombre}</small>}</label>
+   <label className="ly-reg-field"><span>¿A qué se dedica? (Categoría) <b>*</b></span><select name="categoria_id" required value={categoria} onChange={e=>setCategoria(e.target.value)}><option value="">Selecciona una categoría</option>{categorias.map(c=><option key={c.id} value={c.id}>{c.emoji} {c.nombre}</option>)}</select>{serverErrors.categoria_id&&<small>{serverErrors.categoria_id}</small>}<em>Ayuda a que los vecinos te encuentren al buscar.</em></label>
+   <label className="ly-reg-field"><span>Describe brevemente tu negocio <small>(Opcional)</small></span><textarea name="descripcion" rows={3} maxLength={500} placeholder="Servicios de topografía, productos que ofreces, especialidades..." value={descripcion} onChange={e=>setDescripcion(e.target.value)}/></label>
+   <div className="ly-reg-field"><span>Foto o logotipo <small>(Opcional)</small></span><PhotoUpload name="foto_portada" label="" hint="Una foto ayuda a que más personas reconozcan tu negocio."/></div>
+   <div className="ly-reg-field"><span>¿Qué tipo de actividad realizas?</span><div className="ly-reg-choice">
+    <button type="button" className={tipo==="negocio"?"selected":""} onClick={()=>setTipo("negocio")}>Negocio o local</button>
+    <button type="button" className={tipo==="independiente"?"selected":""} onClick={()=>setTipo("independiente")}>Profesional independiente</button>
+   </div></div>
+  </div>
 
-  const hayErrores = Object.keys(errores).length > 0;
-  const puedeEnviar =
-    coreListo &&
-    horarioOk &&
-    !hayErrores &&
-    (esAdmin || values.acepta_privacidad) &&
-    !isPending;
+  <div className="ly-reg-panel" style={{display:step===1?"block":"none"}}>
+   <label className="ly-reg-field"><span>¿Cuál es tu WhatsApp? <b>*</b></span><input name="whatsapp" type="tel" inputMode="tel" placeholder="+56 9 1234 5678" value={whatsapp} onChange={e=>setWhatsapp(e.target.value)}/><em>Es la forma más rápida para que los clientes te contacten.</em>{serverErrors.whatsapp&&<small>{serverErrors.whatsapp}</small>}</label>
+   <label className="ly-reg-field"><span>Teléfono alternativo <small>(Opcional)</small></span><input name="telefono" type="tel" inputMode="tel" placeholder="+56 73 2 123456" value={telefono} onChange={e=>setTelefono(e.target.value)}/>{serverErrors.telefono&&<small>{serverErrors.telefono}</small>}</label>
+   <label className="ly-reg-field"><span>Correo electrónico <small>(Opcional)</small></span><input name="email" type="email" autoComplete="email" placeholder="tunegocio@correo.cl" value={email} onChange={e=>setEmail(e.target.value)}/>{serverErrors.email&&<small>{serverErrors.email}</small>}<em>Lo usaremos para enviarte novedades sobre tu solicitud.</em></label>
+  </div>
 
-  return (
-    <form action={formAction} className="w-full min-w-0 p-0">
-      {/* De donde vino el alta, para poder medir si el popup sirve */}
-      <input type="hidden" name="origen" value={origen} />
-      {state.error && (
-        <div className="mb-4 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
-          {state.error}
-        </div>
-      )}
+  <div className="ly-reg-panel" style={{display:step===2?"block":"none"}}>
+   <label className="ly-reg-field"><span>Dirección de tu negocio <small>(Opcional)</small></span><input name="direccion" autoComplete="street-address" placeholder="Ej: Independencia 123, Linares" value={direccion} onChange={e=>setDireccion(e.target.value)}/><em>Si no tienes local abierto al público, puedes dejarlo vacío.</em></label>
+   <label className="ly-reg-toggle"><input type="checkbox" name="a_domicilio" checked={aDomicilio} onChange={e=>setADomicilio(e.target.checked)}/><span><strong>Trabajo a domicilio</strong><small>Atiendo en la dirección del cliente o por sectores.</small></span></label>
+   {aDomicilio&&<label className="ly-reg-field"><span>¿Qué sectores cubres? <small>(Opcional)</small></span><input name="zona_cobertura" placeholder="Ej: Linares y alrededores" value={zona} onChange={e=>setZona(e.target.value)}/></label>}
+  </div>
 
-      {/* ── Lo esencial: un campo a la vez ─────────────────────── */}
-      <div className="rounded-[26px] border border-[#E8E6E1] bg-white p-5 shadow-[0_8px_28px_rgba(17,47,54,.07)] sm:p-7 lg:p-8">
-        <ol aria-label="Etapas para publicar tu negocio" className="mb-6 grid grid-cols-4 gap-1 sm:gap-3">
-          {["Tu negocio", "Contacto", "Ubicación", "Revisión"].map((label, i) => (
-            <li key={label} className="relative flex min-w-0 flex-col items-center text-center">
-              {i < 3 && <span aria-hidden="true" className={`absolute left-[58%] top-4 hidden h-px w-[84%] sm:block ${i < etapaActual ? "bg-[#0B6A70]" : "bg-[#D9DEDE]"}`} />}
-              <span className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold transition ${i <= etapaActual ? "bg-[#F34E50] text-white shadow-[0_3px_9px_rgba(243,78,80,.25)]" : "border border-[#D8DEDE] bg-[#F4F6F6] text-[#6C7A7D]"}`}>
-                {i + 1}
-              </span>
-              <span className={`mt-2 text-[10px] font-bold leading-tight sm:text-xs ${i <= etapaActual ? "text-[#102B35]" : "text-[#899699]"}`}>{label}</span>
-            </li>
-          ))}
-        </ol>
-        {/* Progreso */}
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex-1 h-1.5 rounded-full bg-[#F0EDE8] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#F34E50] transition-[width] duration-500 ease-out"
-              style={{ width: `${(visibles / CORE.length) * 100}%` }}
-            />
-          </div>
-          <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-[#0B6570]">
-            Paso {visibles} de {CORE.length}
-          </span>
-        </div>
+  <div className="ly-reg-panel" style={{display:step===3?"block":"none"}}>
+   <label className="ly-reg-field"><span>Sitio web <small>(Opcional)</small></span><input name="sitio_web" inputMode="url" placeholder="www.tunegocio.cl" value={sitio} onChange={e=>setSitio(e.target.value)}/>{serverErrors.sitio_web&&<small>{serverErrors.sitio_web}</small>}</label>
+   <label className="ly-reg-field"><span>Instagram <small>(Opcional)</small></span><input name="instagram" autoCapitalize="none" placeholder="@tunegocio" value={instagram} onChange={e=>setInstagram(e.target.value)}/>{serverErrors.instagram&&<small>{serverErrors.instagram}</small>}</label>
+   <label className="ly-reg-field"><span>Información adicional <small>(Opcional)</small></span><input name="disponibilidad" placeholder="Ej: Atención con cita previa" value={disponibilidad} onChange={e=>setDisponibilidad(e.target.value)}/></label>
+   <div className="ly-reg-summary"><strong>Resumen de tu registro</strong><p><b>Negocio:</b> {nombre||"—"}</p><p><b>Categoría:</b> {categorias.find(c=>String(c.id)===categoria)?.nombre||"—"}</p><p><b>WhatsApp:</b> {whatsapp||"No indicado"}</p><p><b>Ubicación:</b> {direccion|| (aDomicilio?"Atención a domicilio":"Por definir")}</p></div>
+   {!esAdmin&&<label className="ly-reg-privacy"><input type="checkbox" name="acepta_privacidad" checked={acepta} onChange={e=>setAcepta(e.target.checked)}/><span>Acepto la <Link href="/privacidad" target="_blank">Política de Privacidad</Link> y autorizo que los datos del negocio se muestren en LinaresYa.</span></label>}
+   {siteKey&&<><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" async defer/><div className="cf-turnstile ly-reg-captcha" data-sitekey={siteKey} data-theme="light"/></>}
+  </div>
 
-        <div className="space-y-4">
-          {CORE.slice(0, visibles).map((c) => (
-            <div key={c.key} className="paso-ue">
-              <label
-                className="mb-2 block text-sm font-extrabold text-[#102B35]"
-                htmlFor={`f-${c.key}`}
-              >
-                {c.label}
-                {c.required && <span className="text-[#C05A46] ml-0.5">*</span>}
-              </label>
-
-              {c.isSelect ? (
-                <select
-                  id={`f-${c.key}`}
-                  name="categoria_id"
-                  required
-                  className="input-ue"
-                  value={values.categoria_id}
-                  onChange={(e) => set("categoria_id", e.target.value)}
-                  onBlur={() => tocar("categoria_id")}
-                >
-                  <option value="">Selecciona una categoría</option>
-                  {categorias.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.emoji} {cat.nombre}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  id={`f-${c.key}`}
-                  type={c.tipo}
-                  name={c.key}
-                  required={c.required}
-                  minLength={c.key === "nombre" ? 3 : undefined}
-                  maxLength={c.key === "nombre" ? 80 : undefined}
-                  placeholder={c.placeholder}
-                  className="input-ue"
-                  value={values[c.key]}
-                  onChange={(e) => set(c.key, e.target.value)}
-                  onBlur={() => tocar(c.key)}
-                />
-              )}
-
-              {err(c.key) ? (
-                <p className="mt-1 text-[11px] text-red-600 font-medium">
-                  {err(c.key)}
-                </p>
-              ) : (
-                c.hint && (
-                  <p className="mt-1 text-[11px] text-[#8E8279]">{c.hint}</p>
-                )
-              )}
-
-              {!c.required && !lleno(c.key, values[c.key]) && !omitidos[c.key] && (
-                <button
-                  type="button"
-                  onClick={() => setOmitidos((o) => ({ ...o, [c.key]: true }))}
-                  className="mt-2 text-[12px] font-semibold text-[#8E8279] hover:text-[#2B6E80] transition"
-                >
-                  Omitir por ahora →
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Detalles opcionales ─────────────────────────────────── */}
-      {/* Se monta apenas nombre+categoria estan listos y NUNCA se desmonta:
-          si el usuario lo cierra, los campos siguen viajando en el FormData. */}
-      {coreListo && (
-        <div className="paso-ue mt-4 overflow-hidden rounded-[26px] border border-[#E8E6E1] bg-white shadow-[0_8px_28px_rgba(17,47,54,.06)]">
-          <button
-            type="button"
-            onClick={() => setDetallesAbiertos((v) => !v)}
-            aria-expanded={detallesAbiertos}
-            className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#F9F8F6] transition"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2B6E80]/8 text-lg">
-              ✨
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-[#1A1410]">
-                Agregar más detalles
-              </span>
-              <span className="block text-[11px] text-[#8E8279]">
-                Fotos, horarios, descripción — opcional, también puedes hacerlo
-                después
-              </span>
-            </span>
-            <svg
-              className={`h-4 w-4 shrink-0 text-[#8E8279] transition-transform duration-200 ${
-                detallesAbiertos ? "rotate-180" : ""
-              }`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-
-          <div style={{ display: detallesAbiertos ? "block" : "none" }}>
-            <div className="border-t border-[#F0EDE8] px-5 py-5 space-y-4">
-              <Field label="Descripción corta" hint="Máximo 500 caracteres" error={fe.descripcion}>
-                <textarea
-                  name="descripcion"
-                  rows={3}
-                  maxLength={500}
-                  placeholder="Qué ofreces, tu estilo, lo que te distingue…"
-                  className="input-ue resize-none"
-                />
-              </Field>
-
-              <Field label="Foto de portada" hint="Se ve grande en tu ficha y en las tarjetas">
-                <PhotoUpload
-                  name="foto_portada"
-                  label=""
-                  hint="Si no subes una, se muestra el emoji de la categoría"
-                />
-              </Field>
-
-              <Field label="Horarios">
-                <ScheduleFields onValidChange={onHorarioValid} />
-              </Field>
-
-              <Field label="Teléfono" error={err("telefono")}>
-                <input
-                  type="tel"
-                  name="telefono"
-                  placeholder="+56 9 1234 5678"
-                  className="input-ue"
-                  value={values.telefono}
-                  onChange={(e) => set("telefono", e.target.value)}
-                  onBlur={() => tocar("telefono")}
-                />
-              </Field>
-
-              <Field
-                label="Email"
-                hint="Te avisamos por acá cuando aprobemos tu negocio"
-                error={err("email")}
-              >
-                <input
-                  type="email"
-                  name="email"
-                  maxLength={120}
-                  placeholder="tu@email.com"
-                  className="input-ue"
-                  value={values.email}
-                  onChange={(e) => set("email", e.target.value)}
-                  onBlur={() => tocar("email")}
-                />
-              </Field>
-
-              <Field label="Tipo">
-                <div className="grid grid-cols-2 gap-2">
-                  <label className="flex items-center gap-2 rounded-2xl border border-[#E8E4DE] bg-[#F9F8F6] px-4 py-3 cursor-pointer has-[:checked]:border-[#1A1410] has-[:checked]:bg-white">
-                    <input
-                      type="radio"
-                      name="tipo"
-                      value="negocio"
-                      defaultChecked
-                      className="accent-[#1A1410]"
-                    />
-                    <span className="text-sm font-medium text-[#1A1410]">
-                      Negocio / Local
-                    </span>
-                  </label>
-                  <label className="flex items-center gap-2 rounded-2xl border border-[#E8E4DE] bg-[#F9F8F6] px-4 py-3 cursor-pointer has-[:checked]:border-[#1A1410] has-[:checked]:bg-white">
-                    <input
-                      type="radio"
-                      name="tipo"
-                      value="independiente"
-                      className="accent-[#1A1410]"
-                    />
-                    <span className="text-sm font-medium text-[#1A1410]">
-                      Independiente
-                    </span>
-                  </label>
-                </div>
-              </Field>
-
-              <label className="flex items-center gap-3 rounded-2xl bg-[#F9F8F6] border border-[#E8E4DE] px-4 py-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  name="a_domicilio"
-                  checked={values.a_domicilio}
-                  onChange={(e) => set("a_domicilio", e.target.checked)}
-                  className="h-4 w-4 accent-[#1A1410]"
-                />
-                <span className="text-sm font-medium text-[#1A1410]">
-                  Atiendo a domicilio
-                </span>
-              </label>
-
-              {/* Solo tiene sentido si va a domicilio */}
-              {values.a_domicilio && (
-                <div className="paso-ue">
-                  <Field
-                    label="Zona de cobertura"
-                    hint="Qué sectores cubres"
-                  >
-                    <input
-                      type="text"
-                      name="zona_cobertura"
-                      placeholder="Ej: Todo Linares urbano"
-                      className="input-ue"
-                    />
-                  </Field>
-                </div>
-              )}
-
-              <Field label="Sitio web" error={err("sitio_web")}>
-                <input
-                  type="text"
-                  inputMode="url"
-                  name="sitio_web"
-                  maxLength={200}
-                  placeholder="https://tu-negocio.cl"
-                  className="input-ue"
-                  value={values.sitio_web}
-                  onChange={(e) => set("sitio_web", e.target.value)}
-                  onBlur={() => tocar("sitio_web")}
-                />
-              </Field>
-
-              <Field
-                label="Instagram"
-                hint="Tu usuario o el link de tu perfil"
-                error={err("instagram")}
-              >
-                <input
-                  type="text"
-                  name="instagram"
-                  maxLength={200}
-                  placeholder="@tu-negocio"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  className="input-ue"
-                  value={values.instagram}
-                  onChange={(e) => set("instagram", e.target.value)}
-                  onBlur={() => tocar("instagram")}
-                />
-              </Field>
-
-              <Field label="Nota de horario" hint="Ej: 'Solo con cita previa'">
-                <input
-                  type="text"
-                  name="disponibilidad"
-                  placeholder="Ej: Cerrado feriados"
-                  maxLength={120}
-                  className="input-ue"
-                />
-              </Field>
-
-              <Field label="Más fotos" hint="Galería — hasta 4 más">
-                <div className="grid grid-cols-2 gap-3">
-                  <PhotoUpload name="foto_galeria_1" label="" />
-                  <PhotoUpload name="foto_galeria_2" label="" />
-                  <PhotoUpload name="foto_galeria_3" label="" />
-                  <PhotoUpload name="foto_galeria_4" label="" />
-                </div>
-              </Field>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Turnstile: siempre montado. El script de Cloudflare renderiza el
-          widget al cargar, asi que el div no puede aparecer despues. */}
-      {turnstileSiteKey && (
-        <>
-          <Script
-            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-            strategy="afterInteractive"
-            async
-            defer
-          />
-          <div
-            className="cf-turnstile flex justify-center mt-4"
-            data-sitekey={turnstileSiteKey}
-            data-theme="light"
-          />
-        </>
-      )}
-
-      {/* ── Consentimiento + submit ─────────────────────────────── */}
-      {coreListo && (
-        <div className="paso-ue">
-          {!esAdmin && (
-            <label className="mt-4 flex items-start gap-3 rounded-2xl bg-white border border-[#E8E4DE] px-4 py-3 cursor-pointer">
-              <input
-                type="checkbox"
-                name="acepta_privacidad"
-                required
-                checked={values.acepta_privacidad}
-                onChange={(e) => set("acepta_privacidad", e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#1A1410] shrink-0"
-              />
-              <span className="text-xs text-[#6B5E57] leading-relaxed">
-                He leído y acepto la{" "}
-                <a
-                  href="/privacidad"
-                  target="_blank"
-                  className="font-semibold text-[#2B6E80] underline"
-                >
-                  Política de Privacidad
-                </a>
-                . Entiendo que los datos del negocio se publicarán en la ficha
-                para que los vecinos puedan contactarme, y que puedo pedir su
-                modificación o eliminación cuando quiera.
-              </span>
-            </label>
-          )}
-
-          <div className="pt-4">
-            <button
-              type="submit"
-              disabled={!puedeEnviar}
-              className="w-full rounded-full bg-[#F34E50] px-6 py-4 text-base font-extrabold text-white shadow-[0_6px_16px_rgba(243,78,80,.22)] transition hover:bg-[#D93D43] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isPending
-                ? "Enviando…"
-                : esAdmin
-                  ? "Crear negocio activo"
-                  : "Publicar mi negocio gratis"}
-            </button>
-            <p className="mt-3 text-[11px] text-[#8E8279] text-center">
-              {esAdmin
-                ? "El negocio quedará activo y visible de inmediato."
-                : "Gratis y sin compromiso. Lo revisamos y activamos en pocas horas."}
-            </p>
-          </div>
-        </div>
-      )}
-
-    </form>
-  );
-}
-
-function Field({
-  label,
-  required = false,
-  hint,
-  error,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  hint?: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      {label && (
-        <label className="block text-sm font-bold text-[#1A1410] mb-1.5">
-          {label}
-          {required && <span className="text-[#C05A46] ml-0.5">*</span>}
-        </label>
-      )}
-      {children}
-      {hint && !error && <p className="mt-1 text-[11px] text-[#8E8279]">{hint}</p>}
-      {error && (
-        <p className="mt-1 text-[11px] text-red-600 font-medium">{error}</p>
-      )}
-    </div>
-  );
+  <div className="ly-reg-actions">
+   {step>0&&<button type="button" className="ly-reg-secondary" onClick={back}>← Volver</button>}
+   {step<3?<button type="button" className="ly-reg-primary" onClick={next}>Continuar al paso {step+2}: {STEPS[step+1]} <span>→</span></button>:
+    <button type="submit" disabled={isPending||(!esAdmin&&!acepta)} className="ly-reg-primary">{isPending?"Enviando solicitud…":esAdmin?"Crear negocio":"Enviar mi registro gratis"} <span>→</span></button>}
+  </div>
+  <p className="ly-reg-footer">🔒 Tus datos están protegidos · Puedes editarlos más tarde</p>
+ </form>;
 }
