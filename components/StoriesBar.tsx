@@ -52,8 +52,8 @@ export default function StoriesBar({ historias }: { historias: Historia[] }) {
   return (
     <>
       <div className="ly-home-stories">
-        <div className="flex items-center gap-2 px-4 mb-2">
-          <h2 className="text-base font-extrabold text-[#17232b]">Historias de hoy</h2>
+        <div className="ly-stories-heading">
+          <div><span className="ly-section-kicker">LO QUE PASA EN LA CIUDAD</span><h2>Historias de hoy</h2></div>
           
         </div>
         <div className="ly-home-stories-track">
