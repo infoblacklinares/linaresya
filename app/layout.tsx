@@ -5,6 +5,7 @@ import CookieConsent from "@/components/CookieConsent";
 import ContadorVisita from "@/components/ContadorVisita";
 import PopupNegocio from "@/components/PopupNegocio";
 import "./globals.css";
+import "./home-redesign.css";
 
 // Tipografías del sistema: evita depender de la descarga de Google Fonts durante el build.
 // El dominio real como valor por defecto, no el de Vercel. Si la variable
