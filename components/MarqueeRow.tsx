@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Children, useEffect, useRef } from "react";
 
 /**
  * Carrusel horizontal con auto-scroll infinito y fluido.
@@ -17,6 +17,7 @@ export default function MarqueeRow({
   speed?: number;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const shouldDuplicate = Children.count(children) > 1;
   const pausedRef = useRef(false);
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function MarqueeRow({
       className="flex gap-3 overflow-x-auto no-scrollbar px-4 pb-2"
     >
       <div className="flex gap-3 shrink-0">{children}</div>
-      <div className="flex gap-3 shrink-0" aria-hidden="true">{children}</div>
+      {shouldDuplicate && <div className="flex gap-3 shrink-0" aria-hidden="true">{children}</div>}
     </div>
   );
 }
